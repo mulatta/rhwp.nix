@@ -11,7 +11,7 @@ buildNpmPackage {
   src = rhwpSrc;
   sourceRoot = "source/rhwp-studio";
 
-  npmDepsHash = "sha256-zJaGLJ4lbK7ecBH9PCcPm/SwRAAao6igSe9UtGQGuiI=";
+  npmDepsHash = "sha256-kHVgghx9JIPmlzp9yxHosFSOAXsTcRFiUsx17YUDfX8=";
 
   # npm packs the vendored file: dependency into its cache during installation.
   makeCacheWritable = true;
