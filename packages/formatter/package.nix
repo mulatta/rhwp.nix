@@ -1,45 +1,62 @@
-{
-  flake,
-  inputs,
-  pkgs,
-}:
+{ lib, pkgs }:
 
-let
-  formatter = inputs.treefmt-nix.lib.mkWrapper pkgs {
-    _file = __curPos.file;
-    imports = [ ./treefmt.nix ];
-  };
-
-  check =
-    pkgs.runCommand "format-check"
-      {
-        nativeBuildInputs = [
-          formatter
-          pkgs.git
+pkgs.treefmt.withConfig {
+  settings = {
+    tree-root-file = "flake.nix";
+    excludes = [
+      "*.lock"
+      "*.patch"
+      ".gitignore"
+      "LICENSE"
+    ];
+    formatter = {
+      deadnix = {
+        command = lib.getExe pkgs.deadnix;
+        options = [ "--edit" ];
+        includes = [ "*.nix" ];
+      };
+      keep-sorted = {
+        command = lib.getExe pkgs.keep-sorted;
+        includes = [ "*" ];
+      };
+      nixfmt = {
+        command = lib.getExe pkgs.nixfmt;
+        includes = [ "*.nix" ];
+      };
+      ruff-check = {
+        command = lib.getExe pkgs.ruff;
+        options = [
+          "check"
+          "--fix"
         ];
-      }
-      ''
-        export HOME=$NIX_BUILD_TOP/home
-
-        cp --preserve=mode,timestamps -r ${flake} source
-        cd source
-        chmod -R u+w .
-        git init --quiet
-        git add .
-        treefmt --no-cache
-        if ! git diff --exit-code; then
-          echo "-------------------------------"
-          echo "aborting due to above changes ^"
-          exit 1
-        fi
-        touch $out
-      '';
-in
-formatter
-// {
-  passthru = formatter.passthru // {
-    tests = {
-      inherit check;
+        includes = [
+          "*.py"
+          "*.pyi"
+        ];
+      };
+      ruff-format = {
+        command = lib.getExe pkgs.ruff;
+        options = [ "format" ];
+        includes = [
+          "*.py"
+          "*.pyi"
+        ];
+      };
+      statix = {
+        command = pkgs.writeShellScript "statix-fix" ''
+          for file in "$@"; do
+            ${lib.getExe pkgs.statix} fix "$file"
+          done
+        '';
+        includes = [ "*.nix" ];
+      };
+      yamlfmt = {
+        command = lib.getExe pkgs.yamlfmt;
+        includes = [
+          "*.yaml"
+          "*.yml"
+        ];
+      };
     };
   };
 }
