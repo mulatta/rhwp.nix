@@ -5,8 +5,11 @@
 }:
 
 let
-  sampleHwp = ./fixtures/sample.hwp;
-  sampleHwpx = ./fixtures/sample.hwpx;
+  samples = "${
+    self.packages.${pkgs.stdenv.hostPlatform.system}.rhwp-cli.src
+  }/rhwp-studio/public/samples";
+  sampleHwp = "${samples}/basic/KTX.hwp";
+  sampleHwpx = "${samples}/form-002.hwpx";
 in
 pkgs.testers.runNixOSTest (_: {
   name = "nextcloud${pkgs.lib.versions.major nextcloud.version}-rhwpviewer";
