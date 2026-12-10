@@ -65,7 +65,9 @@ $ nix build .#checks.x86_64-linux.package-rhwp-cli
 
 Replace `x86_64-linux` with your current supported system when needed.
 
-Upstream source metadata is pinned in [`packages/source/pin.json`](packages/source/pin.json). The scheduled [source update workflow](.github/workflows/update-rhwp-source.yml) checks upstream releases and opens pull requests containing updated source and dependency hashes.
+Upstream source metadata is pinned in [`packages/source/pin.json`](packages/source/pin.json). The [nixbot effect](effects.nix) checks for a new upstream release daily at 03:23 UTC. When the pin changes, it opens or updates a pull request with the source and dependency hashes.
+
+To update locally, run `nix develop -c ./packages/source/update.py`. Add `--ref <tag-or-full-commit>` to select a revision instead of the latest release.
 
 ## Contributing
 

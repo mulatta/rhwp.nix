@@ -77,6 +77,11 @@
     {
       inherit packages;
 
+      herculesCI = import ./effects.nix {
+        pkgs = pkgsFor.x86_64-linux;
+        devShell = inputs.self.devShells.x86_64-linux.default;
+      };
+
       checks = eachSystem (
         system:
         lib.mapAttrs' (name: package: lib.nameValuePair "package-${name}" package) packages.${system}
