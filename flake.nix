@@ -83,6 +83,9 @@
       checks = eachSystem (
         system:
         lib.mapAttrs' (name: package: lib.nameValuePair "package-${name}" package) packages.${system}
+        // {
+          formatting = packages.${system}.formatter.check inputs.self;
+        }
       );
 
       devShells = eachSystem (system: {
