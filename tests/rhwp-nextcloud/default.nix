@@ -16,7 +16,7 @@ pkgs.testers.runNixOSTest (_: {
   nodes.machine =
     { pkgs, ... }:
     {
-      imports = [ ./nextcloud-node.nix ];
+      imports = [ ./node.nix ];
       services.nextcloud.package = nextcloud;
 
       environment.systemPackages = with pkgs; [

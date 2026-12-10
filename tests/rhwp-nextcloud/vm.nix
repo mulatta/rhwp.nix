@@ -1,6 +1,6 @@
 { pkgs, ... }:
 {
-  imports = [ ./nextcloud-node.nix ];
+  imports = [ ./node.nix ];
 
   services.nextcloud.package = pkgs.nextcloud33;
 

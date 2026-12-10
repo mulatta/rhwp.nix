@@ -8,15 +8,15 @@
 
 let
   filesAction = buildNpmPackage {
-    pname = "rhwp-viewer-files-action";
+    pname = "rhwp-nextcloud-files-action";
     version = "0.1.0";
 
     src = lib.fileset.toSource {
-      root = ../.;
+      root = ../../rhwp-nextcloud;
       fileset = lib.fileset.unions [
-        ../app/src
-        ../package-lock.json
-        ../package.json
+        ../../rhwp-nextcloud/app/src
+        ../../rhwp-nextcloud/package-lock.json
+        ../../rhwp-nextcloud/package.json
       ];
     };
 
@@ -32,13 +32,13 @@ let
   };
 in
 stdenv.mkDerivation {
-  pname = "rhwp-viewer";
+  pname = "rhwp-nextcloud";
   version = "0.1.0";
 
   # Nextcloud app id must stay alphanumeric (no dashes), distinct from pname.
   passthru.appId = "rhwpviewer";
 
-  src = ../app;
+  src = ../../rhwp-nextcloud/app;
 
   dontBuild = true;
 
@@ -71,7 +71,7 @@ stdenv.mkDerivation {
         fi
       done
       [ -n "$rewrote" ] || {
-        echo "rhwp-viewer: anchor '$from' not found in any chunk; studio bundle layout changed" >&2
+        echo "rhwp-nextcloud: anchor '$from' not found in any chunk; studio bundle layout changed" >&2
         exit 1
       }
     }

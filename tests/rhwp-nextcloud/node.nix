@@ -12,7 +12,7 @@
     };
     # Map appid -> derivation. linkFarm exposes $out at nix-apps/rhwpviewer.
     extraApps = {
-      rhwpviewer = self.packages.${pkgs.stdenv.hostPlatform.system}.rhwp-viewer;
+      rhwpviewer = self.packages.${pkgs.stdenv.hostPlatform.system}.rhwp-nextcloud;
     };
     extraAppsEnable = true;
   };

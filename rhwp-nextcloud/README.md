@@ -23,7 +23,7 @@ Add the package as a Nextcloud extra app:
     enable = true;
 
     extraApps = {
-      rhwpviewer = inputs.rhwp-nextcloud.packages.${pkgs.system}.rhwp-viewer;
+      rhwpviewer = inputs.rhwp.packages.${pkgs.system}.rhwp-nextcloud;
     };
 
     extraAppsEnable = true;
@@ -58,7 +58,7 @@ No per-user default-open setting is required. The app registers a default `@next
 
 ```bash
 nix fmt
-nix build .#rhwp-viewer --no-link
+nix build .#rhwp-nextcloud --no-link
 nix build .#checks.x86_64-linux.nextcloud33 .#checks.x86_64-linux.nextcloud35 --eval-system x86_64-linux -L
 ```
 
@@ -66,4 +66,4 @@ The VM checks boot Nextcloud 33 and 35 (the supported range), enables the app, v
 
 ## Notes
 
-`rhwp-viewer` is a Nextcloud app payload package, not a runnable command. Use it through `services.nextcloud.extraApps`, not `nix run`.
+`rhwp-nextcloud` is a Nextcloud app payload package, not a runnable command. Use it through `services.nextcloud.extraApps`, not `nix run`.
