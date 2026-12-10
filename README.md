@@ -36,6 +36,7 @@ To use this repository from another flake, add it as an input:
 | `rhwp-cli` | Native `rhwp` command-line application; also the default package |
 | `rhwp-wasm` | Browser-targeted JavaScript, TypeScript, and WebAssembly bundle |
 | `rhwp-studio` | Static Vite build of rhwp Studio |
+| `rhwp-nextcloud` | Nextcloud app that opens HWP/HWPX files in rhwp Studio, see [`rhwp-nextcloud/`](rhwp-nextcloud/README.md) |
 | `formatter` | Repository formatter and lint suite |
 
 Build a package explicitly:

@@ -86,6 +86,17 @@
         // {
           formatting = packages.${system}.formatter.check inputs.self;
         }
+        // lib.optionalAttrs (system == "x86_64-linux") (
+          # Oldest and newest supported releases, matching info.xml.
+          lib.genAttrs [ "nextcloud33" "nextcloud35" ] (
+            name:
+            import ./tests/rhwp-nextcloud {
+              inherit (inputs) self;
+              pkgs = pkgsFor.${system};
+              nextcloud = pkgsFor.${system}.${name};
+            }
+          )
+        )
       );
 
       devShells = eachSystem (system: {
@@ -94,6 +105,12 @@
           formatter = packages.${system}.formatter;
         };
       });
+
+      nixosConfigurations.nextcloud-test = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit (inputs) self; };
+        modules = [ ./tests/rhwp-nextcloud/vm.nix ];
+      };
 
       formatter = eachSystem (system: packages.${system}.formatter);
     };
