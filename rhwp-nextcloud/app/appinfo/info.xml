@@ -9,9 +9,9 @@
   <licence>mit</licence>
   <author>mulatta</author>
   <category>files</category>
-  <website>https://github.com/mulatta/rhwp-nextcloud</website>
-  <bugs>https://github.com/mulatta/rhwp-nextcloud/issues</bugs>
-  <repository type="git">https://github.com/mulatta/rhwp-nextcloud.git</repository>
+  <website>https://github.com/mulatta/rhwp.nix/tree/main/rhwp-nextcloud</website>
+  <bugs>https://github.com/mulatta/rhwp.nix/issues</bugs>
+  <repository type="git">https://github.com/mulatta/rhwp.nix.git</repository>
   <dependencies>
     <nextcloud min-version="33" max-version="35"/>
   </dependencies>
