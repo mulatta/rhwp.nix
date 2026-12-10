@@ -1,13 +1,11 @@
 {
   self,
   pkgs,
-  lib,
   ...
 }:
 {
   services.nextcloud = {
     enable = true;
-    package = lib.mkDefault pkgs.nextcloud33;
     hostName = "localhost";
     config = {
       dbtype = "sqlite";

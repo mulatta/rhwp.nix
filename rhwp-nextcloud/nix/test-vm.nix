@@ -1,6 +1,14 @@
-{ ... }:
+{ pkgs, ... }:
 {
   imports = [ ./nextcloud-node.nix ];
+
+  services.nextcloud.package = pkgs.nextcloud33;
+
+  boot.loader.grub.enable = false;
+  fileSystems."/" = {
+    device = "none";
+    fsType = "tmpfs";
+  };
 
   networking.firewall.allowedTCPPorts = [ 22 ];
 
