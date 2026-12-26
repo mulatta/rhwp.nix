@@ -1,8 +1,8 @@
 {
-  "version": "0.9.2",
-  "rev": "c5208776a4d6c53eb228ad240a5253f79934eb19",
-  "hash": "sha256-yTCwU9UqHvrD7n+1qSlU7R98Oj9TXnvpK74l6qjutYY=",
-  "cargoHash": "sha256-ktHUeZxhY6HzSU8rVvYNJhpHrmtKa0BDImMzIDm0qQ0=",
+  "version": "0.9.3",
+  "rev": "d29161a12171a8dab4982089752b25414fd2bd4f",
+  "hash": "sha256-L0lZ01UimtLFZggGZWgJVjnfK6RK9PrUMy6BnFM0EL4=",
+  "cargoHash": "sha256-5hQLMZsgPBMU4pckm5sfnGILTZhGYlbWxMeEFnSLlLs=",
   "wasmBindgenVersion": "0.2.127",
   "mydocs": [
     "manual/agent_knowledge_map.md",
